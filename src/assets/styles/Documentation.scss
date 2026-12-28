@@ -1,7 +1,6 @@
 .docs {
   padding: 32px 20px;
   color: #e6eef6;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
 }
 
 .docs ul, .docs ol {
@@ -19,21 +18,9 @@
 
 .doc-container {
   max-width: 980px;
-  margin: 24px auto;
-  /* ensure docs sit below fixed navigation */
-  padding-top: 88px; /* nav toolbar ~64px + some breathing room */
+  margin: 0 auto;
   min-height: calc(100vh - 120px);
   box-sizing: border-box;
-}
-
-.doc-container {
-  padding-top: 88px; /* offset for fixed nav */
-  min-height: calc(100vh - 120px);
-}
-
-.docs-page-wrapper {
-  background: linear-gradient(180deg, rgba(15,15,15,1) 0%, rgba(18,18,18,1) 100%);
-  padding-bottom: 80px;
 }
 
 /* Widen the content column for documentation pages */
@@ -91,14 +78,61 @@
   }
 }
 .docs-page-wrapper {
-  background: linear-gradient(180deg, #0d1116 0%, #0b0f13 100%);
   padding-bottom: 48px;
 }
 
-h1, h2, h3 {
-  color: #ffffff;
+/* Sidebar + page, side by side */
+.doc-layout {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
 }
 
-.doc-container .back-link:hover {
-  text-decoration: underline;
+.docs-page-wrapper {
+  flex: 0 1 980px;
+  min-width: 0;
+}
+
+.doc-sidebar {
+  position: sticky;
+  top: 0;
+  flex: 0 0 220px;
+  align-self: flex-start;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 32px 0 32px 24px;
+  font-size: 13px;
+
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sub {
+    padding-left: 16px;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  a:hover,
+  a[aria-current] {
+    color: #fff;
+  }
+}
+
+.doc-container h2,
+.doc-container h3 {
+  scroll-margin-top: 24px;
+}
+
+/* Not enough room beside the text */
+@media (max-width: 900px) {
+  .doc-sidebar {
+    display: none;
+  }
 }

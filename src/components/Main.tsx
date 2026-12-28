@@ -3,7 +3,6 @@ import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import '../assets/styles/Main.scss';
 import avatar from '../assets/images/profile.png';
-// project thumbnails are rendered inside Project component
 
 const REPO = 'smokevan/smokevan.github.io';
 
@@ -37,30 +36,22 @@ const Main: React.FC = () => {
   }, []);
 
   return (
-    <div className="container" id="home">
-      <div className="about-section">
-        <div className="image-wrapper">
-          <a href="https://github.com/smokevan" target="_blank" rel="noreferrer">
-            <img src={avatar} alt="Avatar" />
-          </a>
-        </div>
-        <div className="content">
-          <div className="social_icons">
-            <a href="https://github.com/smokevan" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-            <a href="https://www.linkedin.com/in/ism27/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
-          </div>
-          <h1>Iván Mokeyev</h1>
-          <p>last update - <span className="last-update">{lastUpdate}</span></p>
-
-          <div className="mobile_social_icons">
-            <a href="https://github.com/smokevan" target="_blank" rel="noreferrer"><GitHubIcon/></a>
-            <a href="https://www.linkedin.com/in/ism27/" target="_blank" rel="noreferrer"><LinkedInIcon/></a>
-          </div>
-        </div>
+    <header className="about-section" id="home">
+      <a className="avatar" href="https://github.com/smokevan" target="_blank" rel="noreferrer">
+        <img src={avatar} alt="Iván Mokeyev" />
+      </a>
+      <div className="content">
+        <h1>Iván Mokeyev</h1>
+        <p className="last-update">last update - {lastUpdate}</p>
+        <p className="bio">
+          an undergraduate at Cornell - aside from making chips and such, big fan of skiing, music, firefighting, working with my hands
+        </p>
       </div>
-
-  {/* Expertise and Project are rendered at App level to avoid duplication */}
-    </div>
+      <div className="social-icons">
+        <a href="https://github.com/smokevan" target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon/></a>
+        <a href="https://www.linkedin.com/in/ism27/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon/></a>
+      </div>
+    </header>
   );
 }
 

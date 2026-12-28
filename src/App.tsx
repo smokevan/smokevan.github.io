@@ -1,9 +1,7 @@
 import React, {useState, useEffect} from "react";
 import {
     Main,
-    Expertise,
     Project,
-    Navigation,
     Footer,
 } from "./components";
 import FadeIn from './components/FadeIn';
@@ -14,36 +12,37 @@ function App() {
     const [hash, setHash] = useState<string>(typeof window !== 'undefined' ? window.location.hash : '');
 
     useEffect(() => {
-        window.scrollTo({top: 0, left: 0, behavior: 'smooth'});
-      }, []);
+        const onHash = () => setHash(window.location.hash || '');
+        window.addEventListener('hashchange', onHash);
+        return () => window.removeEventListener('hashchange', onHash);
+    }, []);
 
-        useEffect(() => {
-            const onHash = () => setHash(window.location.hash || '');
-            window.addEventListener('hashchange', onHash);
-            return () => window.removeEventListener('hashchange', onHash);
-        }, []);
+    // Jump to the section named in the hash (`#/docs/<page>/<section>`), otherwise
+    // start at the top, e.g. when opening an entry from further down the list.
+    useEffect(() => {
+        const section = hash.startsWith('#/docs/') ? hash.split('/')[3] : '';
+        const target = section ? document.getElementById(section) : null;
+        if (target) {
+            target.scrollIntoView();
+        } else {
+            window.scrollTo(0, 0);
+        }
+    }, [hash]);
 
     return (
-    <div className="main-container dark-mode">
-        <Navigation />
-                <FadeIn transitionDuration={700}>
-                        {hash.startsWith('#/docs/') ? (
-                            (() => {
-                                const clean = (window.location.hash || '').replace(/^#\/?/, '');
-                                const parts = clean.split('/');
-                                const id = parts.length > 1 ? parts[1] : parts[0];
-                                return <Documentation projectId={id} />;
-                            })()
-                        ) : (
-                            <>
-                                <Main/>
-                                <Project/>
-                                <Expertise/>
-                            </>
-                        )}
-                </FadeIn>
-        <Footer />
-    </div>
+        <div className="main-container">
+            <FadeIn transitionDuration={700}>
+                {hash.startsWith('#/docs/') ? (
+                    <Documentation projectId={hash.split('/')[2]} />
+                ) : (
+                    <>
+                        <Main/>
+                        <Project/>
+                    </>
+                )}
+            </FadeIn>
+            <Footer />
+        </div>
     );
 }
 

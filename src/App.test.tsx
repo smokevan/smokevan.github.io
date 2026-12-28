@@ -1,9 +1,76 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+beforeEach(() => {
+  window.scrollTo = jest.fn();
+  Element.prototype.scrollIntoView = jest.fn();
+  window.location.hash = '';
+});
+
+const mockCommit = () => {
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      commit: { message: 'test commit\n\nbody', committer: { date: '2025-06-15T12:00:00Z' } },
+    }),
+  }) as any;
+};
+
+test('renders the blurb and every entry', async () => {
+  mockCommit();
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByRole('heading', { name: 'Iván Mokeyev' })).toBeInTheDocument();
+  expect(screen.getByText(/junior at Cornell/)).toBeInTheDocument();
+  expect(await screen.findByText('last update - "test commit" — June 15, 2025')).toBeInTheDocument();
+
+  [
+    'Teradyne',
+    'Cornell Custom Silicon Systems',
+    'Quantum Computing Association',
+    'Multi-core TinyRiscV2 Processor System',
+    '1kB SRAM array in GPDK045',
+    'Computer Systems Lab: Batten Research Group',
+    'RF I/Q Modulator for Ion Trap Systems',
+    'C++ ML Library w/ Arena Memory Allocator',
+  ].forEach((name) => {
+    expect(screen.getByRole('link', { name })).toBeInTheDocument();
+  });
+});
+
+test('still renders when the last commit cannot be fetched', async () => {
+  global.fetch = jest.fn().mockRejectedValue(new Error('offline')) as any;
+  render(<App />);
+  expect(await screen.findByText('last update -')).toBeInTheDocument();
+});
+
+test('doc pages list their sections in the sidebar and open at a linked section', () => {
+  mockCommit();
+  window.location.hash = '#/docs/c2s2/my-role';
+  render(<App />);
+
+  const sidebar = screen.getByRole('navigation', { name: 'On this page' });
+  const links = within(sidebar).getAllByRole('link');
+  expect(links.map((link) => link.textContent)).toEqual([
+    'Overview',
+    'Quick links',
+    'My Role',
+    'Parametric Hierarchical Systolic Array Flow',
+    'Physical Design Flow',
+  ]);
+  expect(links[2]).toHaveAttribute('href', '#/docs/c2s2/my-role');
+
+  const heading = screen.getByRole('heading', { name: 'My Role' });
+  expect((Element.prototype.scrollIntoView as jest.Mock).mock.instances[0]).toBe(heading);
+});
+
+test.each([
+  ['Batten_Research', 'Computer Systems Lab: Batten Research Group'],
+  ['IQ_Modulator', 'RF I/Q Modulator for Ion Trap Systems'],
+  ['ML_Library', 'C++ ML Library w/ Arena Memory Allocator'],
+])('%s entry opens its own doc page', (id, title) => {
+  window.location.hash = `#/docs/${id}`;
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
 });

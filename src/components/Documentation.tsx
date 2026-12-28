@@ -1,9 +1,13 @@
 import React from 'react';
+import DocSidebar from './DocSidebar';
 import C2S2 from './docs/C2S2';
 import TinyRiscV2 from './docs/TinyRiscV2';
 import QEC_Hardware from './docs/QEC_Hardware';
 import SRAM_array from './docs/SRAM_array';
 import Teradyne from './docs/Teradyne';
+import Batten_Research from './docs/Batten_Research';
+import IQ_Modulator from './docs/IQ_Modulator';
+import ML_Library from './docs/ML_Library';
 
 type Props = {
   projectId?: string;
@@ -18,6 +22,9 @@ const DOC_PAGES: Record<string, React.FC> = {
   qec_hardware: QEC_Hardware,
   sram_array: SRAM_array,
   teradyne: Teradyne,
+  batten_research: Batten_Research,
+  iq_modulator: IQ_Modulator,
+  ml_library: ML_Library,
 };
 
 const DEFAULT_DOC = 'c2s2';
@@ -32,7 +39,12 @@ const Documentation: React.FC<Props> = ({ projectId }) => {
     const id = (projectId || inferred || DEFAULT_DOC).toLowerCase();
 
     const Page = DOC_PAGES[id] || DOC_PAGES[DEFAULT_DOC];
-    return <Page />;
+    return (
+      <div className="doc-layout">
+        <DocSidebar pageId={id} />
+        <Page />
+      </div>
+    );
   } catch (err: any) {
     // eslint-disable-next-line no-console
     console.error('Documentation render error:', err);

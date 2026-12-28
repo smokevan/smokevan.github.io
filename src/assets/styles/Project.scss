@@ -1,62 +1,82 @@
-.projects-container {
-    display: flex;
-    flex-direction: column;
-    padding: 5% 10%;
-    text-align: left;
-}
-  
-.projects-container .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-gap: 50px;
-}
-  
-.projects-container .projects-grid .project {
-    text-align: left;
-}
-  
-.project h2:hover {
-    text-decoration: underline;
-    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;
-}
-
-.project h2 {
-    margin-bottom: 4px;
-}
-
-.project h3 {
-    margin-top: 0;
-    color: rgba(255, 255, 255, 0.6);
-    font-weight: 500;
-}
-  
-.zoom {
-    border-radius: 5px;
-    transition: transform .2s;
+.entries {
+    max-width: 948px;
     margin: 0 auto;
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-  
-.zoom:hover {
-    transform: scale(1.05);
+    padding: 32px 24px 0;
+
+    h2 {
+        margin: 0 0 16px;
+        font-size: 18px;
+    }
+
+    ul {
+        display: grid;
+        gap: 24px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
 }
 
-@media screen {
-    @media (max-width: 700px) {
-        .projects-container {
-            display: block;
-            padding-left: 5%;
-            padding-right: 5%;
-        }
-  
-        .projects-container .projects-grid {
-            display: block;
-        }
-      
-        .projects-container .projects-grid .project {
-            padding-bottom: 5%;
+.entry {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    column-gap: 24px;
+    align-items: start;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .entry-placeholder {
+        aspect-ratio: 16 / 9;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 15px;
+    }
+
+    p {
+        margin: 4px 0 0;
+        font-size: 13px;
+    }
+
+    .entry-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 16px;
+    }
+
+    .entry-date {
+        flex-shrink: 0;
+        font-size: 13px;
+    }
+
+    .entry-date,
+    .entry-role {
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    .entry-role {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .entries {
+        padding: 32px 16px 0;
+    }
+
+    .entry {
+        grid-template-columns: 64px 1fr;
+        column-gap: 16px;
+
+        .entry-heading {
+            flex-direction: column;
         }
     }
 }
