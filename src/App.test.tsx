@@ -22,7 +22,7 @@ test('renders the blurb and every entry', async () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { name: 'Iván Mokeyev' })).toBeInTheDocument();
-  expect(screen.getByText(/junior at Cornell/)).toBeInTheDocument();
+  expect(screen.getByText(/undergraduate at Cornell/)).toBeInTheDocument();
   expect(await screen.findByText('last update - "test commit" — June 15, 2025')).toBeInTheDocument();
 
   [
@@ -32,7 +32,8 @@ test('renders the blurb and every entry', async () => {
     'Multi-core TinyRiscV2 Processor System',
     '1kB SRAM array in GPDK045',
     'Computer Systems Lab: Batten Research Group',
-    'RF I/Q Modulator for Ion Trap Systems',
+    'Jane Street Protocol Emulation and Hardware Debugging ASIC',
+    'RF I/Q Synthesizer & Modulator for Ion Trap Systems',
     'C++ ML Library w/ Arena Memory Allocator',
   ].forEach((name) => {
     expect(screen.getByRole('link', { name })).toBeInTheDocument();
@@ -67,6 +68,7 @@ test('doc pages list their sections in the sidebar and open at a linked section'
 
 test.each([
   ['Batten_Research', 'Computer Systems Lab: Batten Research Group'],
+  ['Protocol_ASIC', 'Jane Street Protocol Emulation and Hardware Debugging ASIC'],
   ['IQ_Modulator', 'RF I/Q Modulator for Ion Trap Systems'],
   ['ML_Library', 'C++ ML Library w/ Arena Memory Allocator'],
 ])('%s entry opens its own doc page', (id, title) => {

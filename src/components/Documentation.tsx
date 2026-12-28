@@ -6,6 +6,7 @@ import QEC_Hardware from './docs/QEC_Hardware';
 import SRAM_array from './docs/SRAM_array';
 import Teradyne from './docs/Teradyne';
 import Batten_Research from './docs/Batten_Research';
+import Protocol_ASIC from './docs/Protocol_ASIC';
 import IQ_Modulator from './docs/IQ_Modulator';
 import ML_Library from './docs/ML_Library';
 
@@ -23,6 +24,7 @@ const DOC_PAGES: Record<string, React.FC> = {
   sram_array: SRAM_array,
   teradyne: Teradyne,
   batten_research: Batten_Research,
+  protocol_asic: Protocol_ASIC,
   iq_modulator: IQ_Modulator,
   ml_library: ML_Library,
 };

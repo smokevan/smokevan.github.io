@@ -56,6 +56,12 @@ const experiences: EntryData[] = [
 // Newest first.
 const projects: EntryData[] = [
     {
+        title: 'Jane Street Protocol Emulation and Hardware Debugging ASIC',
+        date: 'January 2027',
+        description: 'Description coming soon.', // TODO
+        href: '#/docs/Protocol_ASIC',
+    },
+    {
         title: 'RF I/Q Synthesizer & Modulator for Ion Trap Systems',
         date: 'December 2026',
         description: '3.2GHz charge pump PLL I/Q synthesizer through Gilbert cell VGAs, LC load summing, and PA to drive external antenna for Calcium +43 ion trap qubit systems, in GPDK045. ', // TODO
