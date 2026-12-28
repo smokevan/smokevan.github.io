@@ -8,6 +8,7 @@ import Teradyne from './docs/Teradyne';
 import Batten_Research from './docs/Batten_Research';
 import Protocol_ASIC from './docs/Protocol_ASIC';
 import IQ_Modulator from './docs/IQ_Modulator';
+import ASIC_Reverse_Engineering from './docs/ASIC_Reverse_Engineering';
 import ML_Library from './docs/ML_Library';
 
 type Props = {
@@ -26,6 +27,7 @@ const DOC_PAGES: Record<string, React.FC> = {
   batten_research: Batten_Research,
   protocol_asic: Protocol_ASIC,
   iq_modulator: IQ_Modulator,
+  asic_reverse_engineering: ASIC_Reverse_Engineering,
   ml_library: ML_Library,
 };
 

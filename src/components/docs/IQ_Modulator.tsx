@@ -8,7 +8,7 @@ const IQ_Modulator = () => (
   <div className="docs-page-wrapper">
     <div className="doc-container docs">
       <a className="back-link" href="#/">← Back</a>
-      <h1>RF I/Q Modulator for Ion Trap Systems</h1>
+      <h1>RF I/Q Synthesizer &amp; Modulator for Ion Trap Systems</h1>
       <section className="doc-content">
         <h2>Overview</h2>
         <p>Coming soon.</p>

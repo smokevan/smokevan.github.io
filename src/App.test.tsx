@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 beforeEach(() => {
@@ -25,6 +25,8 @@ test('renders the blurb and every entry', async () => {
   expect(screen.getByText(/undergraduate at Cornell/)).toBeInTheDocument();
   expect(await screen.findByText('last update - "test commit" — June 15, 2025')).toBeInTheDocument();
 
+  screen.getAllByRole('button', { name: 'click me to view more' }).forEach((button) => fireEvent.click(button));
+
   [
     'Teradyne',
     'Cornell Custom Silicon Systems',
@@ -34,10 +36,26 @@ test('renders the blurb and every entry', async () => {
     'Computer Systems Lab: Batten Research Group',
     'Jane Street Protocol Emulation and Hardware Debugging ASIC',
     'RF I/Q Synthesizer & Modulator for Ion Trap Systems',
+    'Jane Street ASIC Reverse Engineering',
     'C++ ML Library w/ Arena Memory Allocator',
   ].forEach((name) => {
     expect(screen.getByRole('link', { name })).toBeInTheDocument();
   });
+});
+
+test('sections show three entries until expanded, and collapse again', () => {
+  mockCommit();
+  render(<App />);
+  const [projectList, experienceList] = screen.getAllByRole('list');
+  const count = (list: HTMLElement) => within(list).getAllByRole('listitem').length;
+  expect([count(projectList), count(experienceList)]).toEqual([3, 3]);
+
+  fireEvent.click(screen.getAllByRole('button', { name: 'click me to view more' })[0]);
+  expect(count(projectList)).toBeGreaterThan(3);
+  expect(count(experienceList)).toBe(3);
+
+  fireEvent.click(screen.getByRole('button', { name: 'click me to view less' }));
+  expect(count(projectList)).toBe(3);
 });
 
 test('still renders when the last commit cannot be fetched', async () => {
@@ -69,7 +87,8 @@ test('doc pages list their sections in the sidebar and open at a linked section'
 test.each([
   ['Batten_Research', 'Computer Systems Lab: Batten Research Group'],
   ['Protocol_ASIC', 'Jane Street Protocol Emulation and Hardware Debugging ASIC'],
-  ['IQ_Modulator', 'RF I/Q Modulator for Ion Trap Systems'],
+  ['IQ_Modulator', 'RF I/Q Synthesizer & Modulator for Ion Trap Systems'],
+  ['ASIC_Reverse_Engineering', 'Jane Street ASIC Reverse Engineering'],
   ['ML_Library', 'C++ ML Library w/ Arena Memory Allocator'],
 ])('%s entry opens its own doc page', (id, title) => {
   window.location.hash = `#/docs/${id}`;

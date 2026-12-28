@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import mock09 from '../assets/images/mock09.png';
 import mock10 from '../assets/images/mock10.png';
 import mock06 from '../assets/images/mock06.png';
@@ -58,7 +58,7 @@ const projects: EntryData[] = [
     {
         title: 'Jane Street Protocol Emulation and Hardware Debugging ASIC',
         date: 'January 2027',
-        description: 'Description coming soon.', // TODO
+        description: 'Protocol emulation and hardware debugging ASIC competition submission.', // TODO
         href: '#/docs/Protocol_ASIC',
     },
     {
@@ -69,9 +69,15 @@ const projects: EntryData[] = [
         href: '#/docs/IQ_Modulator',
     },
     {
+        title: 'Jane Street ASIC Reverse Engineering',
+        date: 'August 2026',
+        description: 'Participated in the reverse engineering challenge posed by Jane Street\'s hardware team, solving the puzzle (and getting some merch in return). ', // TODO
+        href: '#/docs/ASIC_Reverse_Engineering',
+    },
+    {
         title: 'C++ ML Library w/ Arena Memory Allocator',
         date: 'July 2026',
-        description: 'Description coming soon.', // TODO
+        description: 'Implemented a micrograd style ML library in C++ along with arena memory allocation, successfully training an MNIST digit classification model.', // TODO
         href: '#/docs/ML_Library',
     },
     {
@@ -106,17 +112,49 @@ const Entry: React.FC<EntryData> = ({ title, role, date, description, image, hre
     </li>
 );
 
+const MAX_COLLAPSED = 4;
+
+const Section: React.FC<{ id: string; heading: string; entries: EntryData[] }> = ({ id, heading, entries }) => {
+    const [expanded, setExpanded] = useState(false);
+    const sectionRef = useRef<HTMLElement>(null);
+
+    const toggle = () => {
+        // When collapsing from far down a long list, go back to the top of the section.
+        if (expanded && sectionRef.current && sectionRef.current.getBoundingClientRect().top < 0) {
+            sectionRef.current.scrollIntoView();
+        }
+        setExpanded(!expanded);
+    };
+
+    return (
+        <section className="entries" id={id} ref={sectionRef}>
+            <h2>{heading}</h2>
+            <ul id={`${id}-list`}>
+                {(expanded ? entries : entries.slice(0, MAX_COLLAPSED)).map((entry) => (
+                    <Entry key={entry.href} {...entry} />
+                ))}
+            </ul>
+            {entries.length > MAX_COLLAPSED && (
+                <button
+                    type="button"
+                    className="entries-toggle"
+                    aria-expanded={expanded}
+                    aria-controls={`${id}-list`}
+                    onClick={toggle}
+                >
+                    {expanded ? 'click me to view less' : 'click me to view more'}
+                    <span aria-hidden="true">{expanded ? ' ↑' : ' ↓'}</span>
+                </button>
+            )}
+        </section>
+    );
+};
+
 function Project() {
     return (
         <>
-            <section className="entries" id="experiences">
-                <h2>experiences</h2>
-                <ul>{experiences.map((entry) => <Entry key={entry.href} {...entry} />)}</ul>
-            </section>
-            <section className="entries" id="projects">
-                <h2>projects/blog</h2>
-                <ul>{projects.map((entry) => <Entry key={entry.href} {...entry} />)}</ul>
-            </section>
+            <Section id="projects" heading="projects/blog" entries={projects} />
+            <Section id="experiences" heading="experiences" entries={experiences} />
         </>
     );
 }
